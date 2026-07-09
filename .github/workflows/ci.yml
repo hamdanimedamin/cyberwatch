@@ -35,10 +35,14 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install fastapi uvicorn sqlalchemy asyncpg alembic pydantic pydantic-settings python-dotenv httpx redis python-jose passlib bcrypt websockets pytest pytest-asyncio
+          pip install fastapi uvicorn sqlalchemy asyncpg alembic pydantic pydantic-settings python-dotenv httpx redis python-jose "passlib[bcrypt]" bcrypt==4.0.1 websockets pytest pytest-asyncio anyio
 
       - name: Run tests
-        run: |
-          python3 -m pytest tests/ -v
         env:
           DATABASE_URL: postgresql+asyncpg://cyberwatch:cyberwatch123@localhost:5432/cyberwatch
+          ABUSEIPDB_KEY: test_key
+          GROQ_KEY: test_key
+          OTX_KEY: test_key
+          VT_KEY: test_key
+        run: |
+          python3 -m pytest tests/ -v --tb=short
