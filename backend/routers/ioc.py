@@ -138,8 +138,19 @@ async def analyze_ioc(request: IOCRequest, db: AsyncSession = Depends(get_db)):
         await db.commit()
     except Exception as e:
         print(f"DB error: {e}")
+    # MITRE ATT&CK Mapping
+    mitre_techniques = []
+    try:
+        isp = sources.get("abuseipdb", {}).get("isp", "") if sources.get("abuseipdb") else ""
+        pulse_count = sources.get("otx", {}).get("pulse_count", 0) if sources.get("otx") else 0
+        from .mitre import get_techniques_for_ioc
+        mitre_techniques = get_techniques_for_ioc(ioc_type, risk_level, isp, pulse_count)
+    except Exception as e:
+        print(f"MITRE error: {e}")
+
     return {"ioc": request.value, "type": ioc_type, "risk_score": risk_score,
-            "risk_level": risk_level, "ai_analysis": ai_analysis, "sources": sources}
+            "risk_level": risk_level, "ai_analysis": ai_analysis, "sources": sources,
+            "mitre_techniques": mitre_techniques}
 
 @router.get("/history")
 async def get_history(db: AsyncSession = Depends(get_db)):

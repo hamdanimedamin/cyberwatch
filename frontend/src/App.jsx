@@ -205,6 +205,22 @@ function Analyzer({ onAnalyzed }) {
             )}
           </div>
 
+          {result.mitre_techniques && result.mitre_techniques.length > 0 && (
+              <div style={{ background: "#0d1117", border: "1px solid #e11d4844", borderRadius: 10, padding: 20, marginBottom: 16 }}>
+                <div style={{ color: "#f43f5e", fontWeight: "bold", marginBottom: 12, fontSize: 14 }}>MITRE ATT&CK Mapping</div>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 8 }}>
+                  {result.mitre_techniques.map((t, i) => (
+                    <a key={i} href={t.url} target="_blank" rel="noreferrer"
+                      style={{ background: "#1a0a0f", border: "1px solid #e11d4833", borderRadius: 8, padding: 12, textDecoration: "none", display: "block" }}>
+                      <div style={{ color: "#f43f5e", fontWeight: "bold", fontSize: 12 }}>{t.technique_id}</div>
+                      <div style={{ color: "#fff", fontSize: 13, fontWeight: "bold", margin: "4px 0" }}>{t.technique}</div>
+                      <div style={{ color: "#f59e0b", fontSize: 11 }}>Tactic: {t.tactic}</div>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+
           {result.ai_analysis && (
             <div style={{ background: "#0d1117", border: "1px solid #7c3aed44", borderRadius: 10, padding: 20, marginBottom: 20 }}>
               <div style={{ color: "#a78bfa", fontWeight: "bold", marginBottom: 12, fontSize: 14 }}>🤖 AI Analysis — Groq / Llama 3.1</div>

@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from .routers.auth import router as auth_router
 from .routers.ioc import router as ioc_router
 from .routers.cases import router as cases_router
+from .routers.mitre import router as mitre_router
 from .core.database import engine, Base
 from .models import ioc, case
 
@@ -19,6 +20,7 @@ async def startup():
 app.include_router(auth_router)
 app.include_router(ioc_router)
 app.include_router(cases_router)
+app.include_router(mitre_router)
 
 @app.get("/")
 async def root():
